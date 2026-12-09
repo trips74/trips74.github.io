@@ -776,6 +776,13 @@
     .stat-tile .sv { font-size: 15px; }
     .stat-tile .sl { font-size: 11.5px; }
   }
+
+  /* ---- Lighter header ---- */
+  .quick-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .quick { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .quick:active { transform: scale(.97); }
+  .meta-facts { margin-top: 10px; font-size: 13px; opacity: .9; }
+  .hero-actions { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -910,12 +917,14 @@
         <div id="heroPhoto"></div>
       </div>
       <div class="hero-sub" id="summaryLine"></div>
-      <div class="hero-tiles">
+      <div class="quick-row">
+        <button class="quick" id="tileMap">מפת הטיול</button>
+        <button class="quick" id="icsBtn">הוסף ליומן</button>
+      </div>
+      <div class="hidden">
         <button class="hero-tile" id="tileWeather"><span class="ico">🌤</span><b id="weatherText">מזג אוויר</b></button>
         <button class="hero-tile" id="tileLodging"><span class="ico">🛏</span><b id="lodgingText">לינה</b></button>
         <button class="hero-tile" id="tileLocation"><span class="ico">📍</span><b>שיתוף מיקום</b></button>
-        <button class="hero-tile" id="tileMap"><span class="ico">🗺</span><b>מפת הטיול</b></button>
-        <button class="hero-tile" id="icsBtn"><span class="ico">📅</span><b>הוסף ליומן</b></button>
       </div>
       <div class="hero-actions">
         <button class="hero-btn" id="editToggleBtn">ערוך</button>
@@ -1069,19 +1078,12 @@
     meta.appendChild(dates);
     box.appendChild(meta);
 
-    if (t.location) box.appendChild(el('div', 'meta-loc', `📍 ${t.location}`));
-
     const days = t.days || [];
     if (days.length) {
       const km = days.reduce((sum, d) => sum + (Number(d.distanceKm) || 0), 0);
       const up = days.reduce((sum, d) => sum + (Number(d.ascentM) || 0), 0);
-      const grid = el('div', 'stat-grid');
-      grid.append(
-        statTile('⛰', `${Math.round(up).toLocaleString('he-IL')} מ׳`, 'עלייה'),
-        statTile('🥾', `${km.toFixed(1)} ק״מ`, 'מרחק'),
-        statTile('📅', `${days.length}`, 'ימים')
-      );
-      box.appendChild(grid);
+      box.appendChild(el('div', 'meta-facts',
+        `${days.length} ימים · ${km.toFixed(1)} ק״מ · עלייה ${Math.round(up).toLocaleString('he-IL')} מ׳`));
     }
   }
 
