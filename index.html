@@ -783,6 +783,17 @@
   .quick:active { transform: scale(.97); }
   .meta-facts { margin-top: 10px; font-size: 13px; opacity: .9; }
   .hero-actions { margin-top: 10px; }
+
+  /* ---- Header buttons: small, and one gold accent ---- */
+  .hero-actions { display: flex; gap: 8px; justify-content: flex-start; margin-top: 12px; }
+  .hero-actions .quick { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+  .action-row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; padding: 12px max(16px, calc(50% - 324px)) 0; }
+  .quick.gold { background: rgba(185,138,61,.16); color: #7A5A22; border: 1px solid #B98A3D; font-weight: 600; }
+  .quick.gold:active { background: rgba(185,138,61,.28); }
+  .quick-row { display: none; }
+  @media (max-width: 480px) {
+    .action-row { padding: 12px 16px 0; }
+  }
 </style>
 </head>
 <body>
@@ -917,22 +928,22 @@
         <div id="heroPhoto"></div>
       </div>
       <div class="hero-sub" id="summaryLine"></div>
-      <div class="quick-row">
-        <button class="quick" id="tileMap">מפת הטיול</button>
-        <button class="quick" id="icsBtn">הוסף ליומן</button>
-      </div>
       <div class="hidden">
         <button class="hero-tile" id="tileWeather"><span class="ico">🌤</span><b id="weatherText">מזג אוויר</b></button>
         <button class="hero-tile" id="tileLodging"><span class="ico">🛏</span><b id="lodgingText">לינה</b></button>
         <button class="hero-tile" id="tileLocation"><span class="ico">📍</span><b>שיתוף מיקום</b></button>
       </div>
       <div class="hero-actions">
-        <button class="hero-btn" id="editToggleBtn">ערוך</button>
-        <button class="hero-btn" id="inviteTabBtn">הזמן חברים</button>
+        <button class="quick" id="editToggleBtn">ערוך</button>
+        <button class="quick" id="inviteTabBtn">הזמן חברים</button>
       </div>
     </div>
 
     <nav class="tabbar" id="tabbar"></nav>
+    <div class="action-row">
+      <button class="quick gold" id="tileMap">מפת הטיול</button>
+      <button class="quick gold" id="icsBtn">הוסף ליומן</button>
+    </div>
 
     <div class="pane">
       <p id="ownerNote" class="info-box hidden"></p>
